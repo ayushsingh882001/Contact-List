@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="contact.css" />
+  
+</head>
+
+<body>
+  <div id="listPage" class="page active">
+    <div class="container">
+      <div class="header">Contact List 📞</div>
+      <div class="search-bar">
+        <div class="search-input-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Search contacts" id="searchInput">
+        </div>
+      </div>
+      <ul id="contactList"></ul>
+      <p id="noResult" class="no-result" style="display:none;">No contact found.</p>
+      <button id="addBtn" class="fa-solid fa-user-plus"></button>
+    </div>
+  </div>
+
+  <div id="addPage" class="page">
+    <div class="form-container">
+      <h2>Add New Contact</h2>
+      <div class="profile">
+        <img id="addPreview" src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+        <label class="upload-label" for="addImageInput">Upload Image</label>
+        <input type="file" id="addImageInput" accept="image/*">
+      </div>
+      <div class="input-group"><i class="fa-regular fa-user"></i><input type="text" id="addName" placeholder="Full Name"
+          required>
+      </div>
+      <div class="input-group"><i class="fa-solid fa-phone"></i><input type="tel" id="addPhone"
+          placeholder="Phone (e.g. 123-456-7890)" required
+          pattern="^\+?\d{1,4}?[-.\s]?\(?\d{1,3}?\)?[-.\s]?\d{1,4}[-.\s]?\d{1,4}[-.\s]?\d{1,9}$">
+      </div>
+      <div class="input-group"><i class="fa-regular fa-envelope"></i><input type="email" id="addEmail"
+          placeholder="Email Address (e.g. user@example.com)" required></div>
+      <div class="input-group"><i class="fa-solid fa-house"></i><input type="text" id="addHome"
+          placeholder="Address (Optional)">
+      </div>
+      <button id="saveContact">Save Contact</button>
+      <button id="backToList1" class="btn-back">Cancel</button>
+    </div>
+  </div>
+
+  <div id="editPage" class="page">
+    <div class="form-container">
+      <h2>Edit Contact Details</h2>
+      <div class="profile">
+        <img id="editPreview" src="">
+        <label class="upload-label" for="editImageInput">Change Image</label>
+        <input type="file" id="editImageInput" accept="image/*">
+      </div>
+      <div class="input-group"><i class="fa-regular fa-user"></i><input type="text" id="editName"
+          placeholder="Full Name" required>
+      </div>
+      <div class="input-group"><i class="fa-solid fa-phone"></i><input type="tel" id="editPhone"
+          placeholder="Phone (e.g. 123-456-7890)" required
+          pattern="^\+?\d{1,4}?[-.\s]?\(?\d{1,3}?\)?[-.\s]?\d{1,4}[-.\s]?\d{1,4}[-.\s]?\d{1,9}$">
+      </div>
+      <div class="input-group"><i class="fa-regular fa-envelope"></i><input type="email" id="editEmail"
+          placeholder="Email Address (e.g. user@example.com)" required></div>
+      <div class="input-group"><i class="fa-solid fa-house"></i><input type="text" id="editHome"
+          placeholder="Address (Optional)">
+      </div>
+      <div class="btn-row">
+        <button id="updateContact">Update</button>
+        <button id="backToList2" class="btn-back">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="viewPage" class="page">
+    <div class="view-container">
+      <h2 id="viewName"></h2>
+      <img id="viewPhoto" src="">
+      <p id="viewPhone"></p>
+      <p id="viewEmail"></p>
+      <p id="viewHome"></p>
+      <div class="btn-row" style="margin-top: 25px; gap: 10px;">
+        <button id="editBtn" style="width: 33%;">Edit ✏️</button>
+        <button id="deleteBtn" style="width: 33%;">Delete 🗑️</button>
+        <button id="backBtn" style="width: 33%;">Back ⬅️</button>
+      </div>
+    </div>
+  </div>
+
+    <script src="contact.js"></script>
+</body>
+
+</html>
